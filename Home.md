@@ -1,1 +1,1 @@
-Welcome to the APHTTP wiki!
+**AP HTTP::_server_** is a simple web application server-side framework for C++ based on simplified versions of [W++](http://konteck.github.io/wpp/), [HappyHTTP](http://scumways.com/happyhttp/happyhttp.html), and [cpp-netlib](http://cpp-netlib.org/).
