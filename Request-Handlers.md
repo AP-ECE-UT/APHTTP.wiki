@@ -70,3 +70,7 @@ public:
   }
 };
 ```
+
+### Throwing Exceptions
+
+You can throw `Server::Exception` inside request handlers, which will be shown as JSON error responses.
