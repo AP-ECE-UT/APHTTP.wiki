@@ -83,7 +83,7 @@ map<string, string> ColorHandler::handle(Request *req) {
   return context;
 }
 ```
-###Template Files 
+### Template Files 
 Template file system makes it possible to separate `c++` and `HTML`, the `c++` goes in `TemplateHandler`s and `HTML` goes in templates. You can have some `c++` code between `<%` and `%>` tags in html files.
 For example to show our name in a custom color from previous example you can have something like this.
 ```html

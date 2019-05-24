@@ -7,6 +7,8 @@ AP HTTP
         * Serving Dynamic Files
         * Getting Data from Client-side
             * Redirection
+        * Serving Template Files
+            * Template Files
     * [`Request`](Request)
         * Request-Line
         * Query
