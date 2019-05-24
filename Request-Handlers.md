@@ -71,6 +71,42 @@ public:
 };
 ```
 
+## Serving Template Files
+You should write your own `TemplateHandler` to serve template files. This class extended from `RequestHandler` and implemented it's `callback` function. You should implement `handle` method. This method get a `Request*` to have access to client data like other handlers and it returns a `map<string, string>` . You have access to this map with name `context` in template file.
+
+```cpp
+map<string, string> ColorHandler::handle(Request *req) {
+  map<string, string> context;
+  string newName = "I am " + req->getQueryParam("name");
+  context["name"] = newName;
+  context["color"] = req->getQueryParam("color");
+  return context;
+}
+```
+###Template Files 
+Template file system makes it possible to separate `c++` and `HTML`, the `c++` goes in `TemplateHandler`s and `HTML` goes in templates. You can have some `c++` code between `<%` and `%>` tags in html files.
+For example to show our name in a custom color from previous example you can have something like this.
+```html
+<html>
+  <body>
+    <%
+      if(context["color"] == "red")
+      {
+    %>
+    <div style="color:red;">
+      <%
+        cout << context["name"];
+      %>
+    </div>
+    <%
+      }
+    %>
+  </body>
+</html>
+```
+***NOTES:***
+* You have access to `iostream` and `string` includes in template files.
+* Do not use dependent codes in seprate blocks. Like an `if` in one code block and it's `else if` in other code block.
 ### Throwing Exceptions
 
 You can throw `Server::Exception` inside request handlers, which will be shown as JSON error responses.
