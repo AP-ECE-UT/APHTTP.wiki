@@ -7,23 +7,23 @@ public:
 };
 ```
 
-`RequestHandler` is a pure abstract class which has only one function: `callback` which should be overridden.
+`RequestHandler` is a pure abstract class that has only one function: `callback`, which should be overridden.
 
 ## Serving Static Files
 
-Some useful request handlers or serving static files are provided in library:
+Some useful request handlers or serving static files are provided in the library:
 
-* `ShowFile`: takes `filePath` and `fileType`(MIME type) parameters in it's constructor and serves related file
+* `ShowFile`: takes `filePath` and `fileType`(MIME type) parameters in its constructor and serves the related file
 
 * `ShowPage`: takes a `filePath` parameter in it's constructor and serves `text` page, specially an .html page
 
-* `ShowImage`: takes a `filePath` parameter in it's constructor and serves `image`
+* `ShowImage`: takes a `filePath` parameter in its constructor and serves `image`
 
 Also, you can write your own handlers.
 
 ## Serving Dynamic Files
 
-You should write your own request handler to server dynamic pages. Your handler should inherits from `RequestHandler` class and override `callback` function. `callback` function take a `Request *`, which comes from client-side, and give a `Response *`, which will be send to client-side.
+You should write your own request handler to dynamic server pages. Your handler should inherit from `RequestHandler` class and override `callback` function. `callback` function takes a `Request *`, which comes from client-side, and give a `Response *`, which will be sent to client-side.
 You should create an appropriate `Response *` and return it while overriding this function.
 
 This is an example which serves a dynamic html page:
@@ -53,11 +53,11 @@ public:
 
 ## Getting Data from Client-side
 
-To get data from client-side, specially using a `POST` request, you should write your own handler, too. You should return a `Response *` as well at the end of `callback` function. Sometimes you should redirect client to a new address after handling `POST` request.
+To get data from the client-side, especially using a `POST` request, you should write your handler, too. You should return a `Response *` as well at the end of the `callback` function. Sometimes you should redirect the client to a new address after handling the `POST` request.
 
 ### Redirection
 
-You may want to redirect client to a new page when handling a request, specially after handling a `POST` request. `Response::redirect(std::string url)` is a static function of `Response` class which returns a `Response *` which will redirects client to `url` and can be returned in a `RequestHandler::callback`.
+You may want to redirect the client to a new page when handling a request, especially after handling a `POST` request. `Response::redirect(std::string url)` is a static function of `Response` class which returns a `Response *` which will redirects client to `url` and can be returned in a `RequestHandler::callback`.
 
 ```cpp
 class LoginHandler : public RequestHandler {
@@ -72,7 +72,7 @@ public:
 ```
 
 ## Serving Template Files
-You should write your own `TemplateHandler` to serve template files. This class extended from `RequestHandler` and implemented it's `callback` function. You should implement `handle` method. This method get a `Request*` to have access to client data like other handlers and it returns a `map<string, string>` . You have access to this map with name `context` in template file.
+You should write your own `TemplateHandler` to serve template files. This class extended from `RequestHandler` and implemented it's `callback` function. You should implement `handle` method. This method gets a `Request*` to have access to client data like other handlers, and it returns a `map<string, string>` . You have access to this map with the name `context` in the template file.
 
 ```cpp
 map<string, string> ColorHandler::handle(Request *req) {
@@ -85,7 +85,7 @@ map<string, string> ColorHandler::handle(Request *req) {
 ```
 ### Template Files 
 Template file system makes it possible to separate `c++` and `HTML`, the `c++` goes in `TemplateHandler`s and `HTML` goes in templates. You can have some `c++` code between `<%` and `%>` tags in html files.
-For example to show our name in a custom color from previous example you can have something like this.
+For example, to show our name in a custom color from the previous example, you can have something like this.
 ```html
 <html>
   <body>
